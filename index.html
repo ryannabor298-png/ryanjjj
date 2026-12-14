@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Portfolio | Ryan Jay M. Nabor</title>
+  <style>
+    body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #1C1C1C, #1B2922, #4A6958);
+  background-attachment: fixed;
+  color: #e4ece6;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+  line-height: 1.6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.card {
+  background: rgba(27, 41, 34, 0.9);
+  border: 1px solid #435146;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+h1 { color: #A9C5B1; margin-bottom: 4px; }
+h2 {
+  color: #A9C5B1;
+  border-bottom: 2px solid #4A6958;
+  padding-bottom: 6px;
+}
+
+a, a:visited {
+  color: #A9C5B1;
+}
+
+.cover { text-align: center; }
+.profile {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #4A6958;
+}
+.subject { font-weight: bold; }
+.intro { font-style: italic; color: #9aa89e; }
+
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav li { margin: 6px 0; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+figure { margin: 0; }
+figure img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #435146;
+}
+figcaption {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 6px;
+  color: #9aa89e;
+}
+
+.file-link,
+.file-link:visited {
+  display: block;
+  padding: 20px;
+  background: #1C1C1C;
+  border: 2px solid #435146;
+  border-radius: 12px;
+  text-align: center;
+  color: #A9C5B1;
+  font-weight: bold;
+  text-decoration: none;
+}
+.file-link:hover {
+  background: #435146;
+  border-color: #A9C5B1;
+}
+
+button {
+  background: #4A6958;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #435146; }
+
+#msg { color: #A9C5B1; font-weight: bold; }
+
+footer {
+  text-align: center;
+  font-size: 14px;
+  color: #9aa89e;
+}
+  </style>
+</head>
+<body>
+
+  <header class="card cover" id="home">
+    <img src="picture/pic1.jpg" 
+       class="profile">
+    <h1>Ryan Jay M. Nabor</h1>
+    <p class="subject">Subject: CC 101 Introduction to Computing</p>
+    <p>Year &amp; Section: ITD 1B</p>
+    <button id="hire">About me</button>
+    <p id="msg"></p>
+  </header>
+
+  <nav class="card" id="contents">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#home">Cover Page</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#quizzes">Quiz</a></li>
+      <li><a href="#exams">Midterm &amp; Final Exam</a></li>
+    </ol>
+  </nav>
+
+  <main>
+   
+    <section class="card" id="activities">
+      <h2>Activities</h2>
+      <div class="gallery">
+        <figure>
+             <a href="file/humanalgo.pdf" target="_blank"> Activity 1</a>
+        </figure>
+        <figure>
+             <a href="file/evolution.pdf" target="_blank" > Activity 2.1</a>
+        </figure>
+        <figure>
+            <a href="file/generation.pdf" target="_blank" > Activity 2.2</a>
+        </figure>
+        <figure>
+            <a href="file/work.pdf" target="_blank" > Activity 4</a>
+        </figure>
+        <figure>
+            <a href="file/topology.jpg" target="_blank" > Activity 5</a>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card" id="quizzes">
+      <h2>Quizzes</h2>
+      <p>Sorry Ma'am for inconvinience i don't have the record of my quiz score because i lost my paper</p>
+      <div class="gallery">
+        <figure>
+          <img src="images/quiz2.jpg" alt="Quiz 1 result">
+          </a>
+        </figure>
+        <figure>
+          <img src="images/quiz2.jpg" alt="Quiz 2 result">
+        </figure>
+        <figure>
+          <img src="images/quiz3.jpg" alt="Quiz 3 result">
+        </figure>
+      </div>
+    </section>
+
+    <section class="card" id="exams">
+      <h2>Midterm &amp; Final Exam</h2>
+      <div class="gallery">
+        <figure>
+          <img src="images/midterm.jpg" alt="Midterm exam result">
+          <figcaption>Midterm Exam - Score: __ / __</figcaption>
+        </figure>
+        <figure>
+          <img src="images/final.jpg" alt="Final exam result">
+          <figcaption>Final Exam - Score: __ / __</figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="#home">Back to top</a>
+    <p>&copy; <span id="year"></span> Ryan Jay M. Nabor</p>
+  </footer>
+
+  <script>
+   document.querySelector('#hire').addEventListener('click', () => {
+  document.querySelector('#msg').textContent = 'I am IT student who want to learn and grow. While studying dont always come easy to me, I am determined to work hard, overcome challenge, and achieve my dream of earning my college degree.';
+});
+
+document.querySelector('#year').textContent = new Date().getFullYear();
+ 
+  </script>
+</body>
+</html>
